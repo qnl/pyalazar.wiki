@@ -32,3 +32,15 @@ From that page (following the permanent workaround from the first method):
         compiler=msvc
 
 Now you can compile C extensions without any prior manipulations.
+
+There were a couple of very particular details in setup.py that turn out to be crucial for compilation to work on Windows when it needs to link to external libraries.
+
+Specifically, when we define the Extension that we pass to cythonize(),
+
+        hello = Extension('alazar_hello_world',
+                          sources = ['alazar_hello_world.pyx'],
+                          include_dirs = ['C:\\AlazarTech\\ATS-SDK\\6.2.0\\Samples\\Include'],
+                          libraries = ['ATSApi'],
+                          library_dirs = ['C:\\AlazarTech\\ATS-SDK\\6.2.0\\Samples\\Library\\x64','C:\\AlazarTech\\ATS-SDK\\6.2.0\\Samples_CSharp\\'],)
+
+the library name (the first parameter passed to Extension) MUST be the same as the .pyx file or something goes horribly wrong with linking.
